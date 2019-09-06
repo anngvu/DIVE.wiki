@@ -1,4 +1,4 @@
-## Summary
+## Motivation
 
 Before getting into the technical notes, the human motivation and rationale for this step should be clear, so we begin with a Socratic question: What makes this exciting to researchers? I believe an answer that applies to this project (and that would apply to many other things) is: the idea of _possibility_. And for this project, we show researchers two types of possibilities. First is the possibility in old published data that we have put together in a bigger picture. But it is the second possibility, mentioned in the last sentence of the project abstract, that may be the more compelling one: "Beyond the effort of harmonizing previously published data, [the app] can also evolve and scale for future nPOD data." That possibility for future data is likely several times more exciting to researchers than what we've already done. Unfortunately, this is a difficult problem. Here we have a specification that necessitates evaluation of new database and data handling solutions for the challenge of scale. 
 
