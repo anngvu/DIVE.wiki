@@ -55,18 +55,23 @@ Comments: Our problem is arguably just as hard or harder than the one described 
 ![](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6409386/bin/baz032f2.jpg)
 
 
-## New Implementation
+## New Implementation Options
 
-### Wide Column Store DB Evaluation
+### Wide Column Store DBs (HBase, Cassandra, Google BigTable)
 
 Suitability:
 * We have sparse data suitable for wide column stores.
 * Columns can be added any time for new/new types of data without painful schema changes.
 * Columns can store nested data.
 * Timestamp allows data versioning -- sounds like it would be useful.
-* Most popular wide column store dbs are Cassandra, HBase, and Google BigTable (Hbase modeled after BigTable, BigTable largler inter-operable with HBase).
+* Hbase modeled after BigTable, and BigTable largely inter-operable with HBase, so works with common big data ecosystems tools.
 
 ![](https://dzone.com/storage/temp/10728428-screen-shot-2018-11-20-at-50524-pm.png) 
+
+### BigQuery (Data warehousing)
+* Actually just a wide column store (BigTable) under the hood, but has SQL interface and so we can continue using a familiar model.
+* Serverless and likely cheaper.
+* Latency in seconds while latency for BigTable in milliseconds.
 
 ### Gains
 
