@@ -62,7 +62,7 @@ Notes: Our problem is arguably just as hard or harder than the one described bec
 ![](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6409386/bin/baz032f2.jpg)
 
 
-## New Implementation Options
+## New Implementation Evaluation
 
 ### Wide Column Store DBs (Hbase, Cassandra, Google BigTable)
 
@@ -75,10 +75,38 @@ Suitability:
 
 ![](https://dzone.com/storage/temp/10728428-screen-shot-2018-11-20-at-50524-pm.png) 
 
+#### Schema design notes for BigTable
+
+**Row keys**
+
+These row keys are based on docs here: https://cloud.google.com/bigtable/docs/schema-design.
+
+So far we have something along the lines of `CaseID#Source#Feature` because the most common queries would be for data by nPOD case ID. 
+
+Example:
+`6045#PMID2233344#beta.count`
+
+**Columns**
+
+Column families
+
+Column families group related columns and can be optional. In our use case we have two column families: **d** (for data), **m** (for metadata. Column families are designated with single letters to keep it short as recommended in schema design (<https://hbase.apache.org/book.html#keysize.cf>). 
+
+Example:
+
+|  d:Value | m:CellTissue | m:CellTissueContext | m:Tags |  
+| -------- | ------------ | --------------------| ------ |
+
+(In actuality, there are over 20 metadata columns.)
+
 ### BigQuery (Data warehousing)
 * Actually just a wide column store (BigTable) under the hood, but has SQL interface and so we can continue using a familiar model.
 * Serverless and likely cheaper.
 * Latency in seconds while latency for BigTable in milliseconds.
+
+### Cost considerations
+* BigTable billing based on nodes, storage, and egress. For current use case, costs for storage and egress would be negligible. However, costs for development nodes = $0.65/hr * 24 hr * 30 days = $468. Source: https://cloud.google.com/bigtable/pricing
+* BigQuery is based on storage and query; because it is serverless, do not need to provision always-on nodes. The free tier includes first 10 GB free each month and first 1 TB per month free for on-demand queries (the option we would use, since it makes more sense than flat-rate). This means everything would be free for a year at least. 
 
 ### Gains
 
@@ -95,26 +123,3 @@ Suitability:
 * Scripts for importing data into cloud database.
 * Figuring out client APIs for getting data from cloud database.
 
-### Schema design (preliminary)
-
-#### Row keys
-
-These row keys are based on docs here: https://cloud.google.com/bigtable/docs/schema-design.
-
-So far we have something along the lines of `CaseID#Source#Feature` because the most common queries would be for data by nPOD case ID. 
-
-Example:
-`6045#PMID2233344#beta.count`
-
-#### Columns
-
-Column families
-
-Column families group related columns and can be optional. In our use case we have two column families: **d** (for data), **m** (for metadata. Column families are designated with single letters to keep it short as recommended in schema design (<https://hbase.apache.org/book.html#keysize.cf>). 
-
-Example:
-
-|  d:Value | m:CellTissue | m:CellTissueContext | m:Tags |  
-| -------- | ------------ | --------------------| ------ |
-
-(In actuality, there are over 20 metadata columns.)
