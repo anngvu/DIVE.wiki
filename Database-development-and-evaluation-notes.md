@@ -129,5 +129,6 @@ Bold indicates pains with either option, non-bold applies to BigTable-like solut
 * De-normalize data. Separate tables which hold actual data, metadata, and methods data (another type of metadata) will have to be restructured like outlined below.
 * **Set up the cloud service.**
 * **Scripts for importing data into cloud database.**
-* **Figuring out client APIs for getting data from cloud database.**
+* **Figuring out client APIs for getting data out of cloud solution.**
+* **Figuring out client APIs for getting data into cloud solution (for when researchers contribute data).**
 
