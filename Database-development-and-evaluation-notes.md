@@ -48,16 +48,23 @@ The data and metadata have a relational model partially diagrammed below (this d
 
 #### Others (Role Models)
 
+##### Graph DB
+
+Source: [Use of Graph Database for the Integration of Heterogeneous Biological Data](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5389944/)
+
+Notes: The above example uses Neo4j and imported known relationships from other databases like BioGRID, GWAS Catalog, etc. It's not quite what would work for our use case, because while there are _some_ relationships that would be very suitably represented in graph form (like ontology and other metadata), it seems a little confusing for the other analytical queries required.
+
+##### Hbase
 Source:  [A late-binding, distributed, NoSQL warehouse for integrating patient data from clinical trials](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6409386/)
 
-Comments: Our problem is arguably just as hard or harder than the one described because the input data are more unknown and complex. Here some unstructured but known data sources are harmonized and mapped (with the help of a mapping GUI) to records that can be inserted into HBase. Different front-end applications can connect to and query/analyze the data. 
+Notes: Our problem is arguably just as hard or harder than the one described because the input data are more unknown and complex. Here some unstructured but known data sources are harmonized and mapped (with the help of a mapping GUI) to records that can be inserted into HBase. Different front-end applications can connect to and query/analyze the data. 
 
 ![](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6409386/bin/baz032f2.jpg)
 
 
 ## New Implementation Options
 
-### Wide Column Store DBs (HBase, Cassandra, Google BigTable)
+### Wide Column Store DBs (Hbase, Cassandra, Google BigTable)
 
 Suitability:
 * We have sparse data suitable for wide column stores.
