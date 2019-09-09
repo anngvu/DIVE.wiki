@@ -4,7 +4,7 @@ Before getting into the technical notes, the human motivation and rationale for 
 
 ## Technical Notes
 
-### DB Options
+### Most Common Databases
 
 #### Benchmarks
 
@@ -64,7 +64,10 @@ Notes: Our problem is arguably just as hard or harder than the one described bec
 
 ## New Implementation Evaluation
 
-### Wide Column Store DBs (Hbase, Cassandra, Google BigTable)
+### 1. Graph Databases
+Considered Neo4j and Amazon Neptune, but decided it wouldn't quite make sense, so we're really just going to consider the following two options.
+
+### 2. Wide Column Store DBs (Hbase, Cassandra, Google BigTable)
 
 Suitability:
 * We have sparse data suitable for wide column stores.
@@ -75,7 +78,7 @@ Suitability:
 
 ![](https://dzone.com/storage/temp/10728428-screen-shot-2018-11-20-at-50524-pm.png) 
 
-#### Schema design notes for BigTable
+#### Schema notes for BigTable
 
 **Row keys**
 
@@ -99,7 +102,7 @@ Example:
 
 (In actuality, there are over 20 metadata columns.)
 
-### BigQuery (Data warehousing)
+### 3. BigQuery (Data warehousing)
 * Actually just a wide column store (BigTable) under the hood, but has SQL interface and so we can continue using a familiar model.
 * Serverless and likely cheaper.
 * Latency in seconds while latency for BigTable in milliseconds.
@@ -111,7 +114,7 @@ Example:
 ### Gains
 
 * Addresses scalability - for much bigger data.
-* Addresses scalability - for unstructured data.
+* Addresses scalability - for unstructured data. (?)
 * Separating data access from the application (separation of concerns) truly allows others to build upon the data -- in fact, want others to be interested in extending or improving upon the current visualization/analysis features. See: <https://rise.cs.berkeley.edu/blog/exploratory-data-analysis-of-genomic-datasets-using-adam-and-mango-with-apache-spark-on-amazon-emr-aws-big-data-blog-repost/>
 * Integrates with Apache Hadoop and Spark ecosystem, allowing those with the expertise to submit big data analyses.
 * Overall, more mature and future-proof design.
