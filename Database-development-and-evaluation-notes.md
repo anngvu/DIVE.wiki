@@ -104,7 +104,7 @@ Example:
 
 ### 3. BigQuery (Data warehousing)
 * Actually just a wide column store (BigTable) under the hood, but has SQL interface and so we can continue using a familiar model.
-* Serverless and likely cheaper.
+* Serverless and ~likely~ definitely cheaper.
 * Latency in seconds while latency for BigTable in milliseconds.
 
 ### Cost considerations
@@ -113,16 +113,21 @@ Example:
 
 ### Gains
 
-* Addresses scalability - for much bigger data.
+Bold indicates gains with either option, non-bold applies to BigTable-like solutions only.
+
+* **Addresses scalability - for much bigger data.**
 * Addresses scalability - for unstructured data. (?)
-* Separating data access from the application (separation of concerns) truly allows others to build upon the data -- in fact, want others to be interested in extending or improving upon the current visualization/analysis features. See: <https://rise.cs.berkeley.edu/blog/exploratory-data-analysis-of-genomic-datasets-using-adam-and-mango-with-apache-spark-on-amazon-emr-aws-big-data-blog-repost/>
+* **Separating data access from the application (separation of concerns) truly allows others to build upon the data -- in fact, want others to be interested in extending or improving upon the current visualization/analysis features.** See: <https://rise.cs.berkeley.edu/blog/exploratory-data-analysis-of-genomic-datasets-using-adam-and-mango-with-apache-spark-on-amazon-emr-aws-big-data-blog-repost/>
+* **Allows others to contribute data instantly.**
 * Integrates with Apache Hadoop and Spark ecosystem, allowing those with the expertise to submit big data analyses.
-* Overall, more mature and future-proof design.
 
 ### Pains (work required)
 
+Bold indicates pains with either option, non-bold applies to BigTable-like solutions only.
+
+* **Schema design**
 * De-normalize data. Separate tables which hold actual data, metadata, and methods data (another type of metadata) will have to be restructured like outlined below.
-* Set up the cloud service.
-* Scripts for importing data into cloud database.
-* Figuring out client APIs for getting data from cloud database.
+* **Set up the cloud service.**
+* **Scripts for importing data into cloud database.**
+* **Figuring out client APIs for getting data from cloud database.**
 
